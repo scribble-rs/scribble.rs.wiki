@@ -1,9 +1,9 @@
 ## Contents
 
-1. Game principle
-2. Guessing
-3. Drawing
-4. Commands
+1. [Game principle](#game-principle)
+2. [Guessing](#guessing)
+3. [Drawing](#drawing)
+4. [Commands](#commands)
 
 ### Game principle
 
