@@ -19,7 +19,17 @@ As soon as it is your turn to draw, you are asked to chose one of three words. A
 
 ![pencil size buttons](images/pencil-size-buttons.png)
 
-**TODO Rest of the drawing text**
+As for the color of the pencil, black is chosen by default, but you can change it by either hitting on of the pre-defined color buttons:
+
+![pre-defined color buttons](images/pre-defined-color-buttons.png)
+
+or clicking the color-picker:
+
+![color-picker](images/color-picker.png)
+
+If you have made a big mistake in your drawing, you can't undo your changes, but you can clear the whole canvas by hitting the trashcan button:
+
+![trashcan button](images/trashcan-button.png)
 
 ### Commands
 
