@@ -16,8 +16,7 @@ Guessing works by simply typing your guess into the chat. If you guess is incorr
 ### Drawing
 
 As soon as it is your turn to draw, you are asked to chose one of three words. After selecting a word, you can start drawing. In order to draw, simply hold down the left button of your mouse and move your mouse. By default the smallest pencil size is chosen, but you can chose a different pencil size at any time by clicking one of the pencil size buttons:
-
-**TODO Image**
+![pencil size buttons](images/pencil-size-buttons.png)
 
 **TODO Rest of the drawing text**
 
