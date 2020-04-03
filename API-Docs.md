@@ -116,7 +116,7 @@ A player contains the following fields:
 | round | The current round (progression) of the lobby. |
 | maxRound | The round after which the game ends. |
 | roundEndTime | A unix timestamp in milliseconds indicating when the time of the current round runs out. |
-| wordHints | An array of  [[word hints|API Docs#Wordhint]]. If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. See the explanation of word hints below. |
+| wordHints | An array of  [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. See the explanation of word hints below. |
 | players | A list of all players in this lobby. See the explanation of players below. |
 | currentDrawing | An array of drawing instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
 
