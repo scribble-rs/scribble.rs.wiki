@@ -3,6 +3,10 @@ The HTTP interface has two usecases. One being the server side rendered parts of
 
 All paths in the internal API start with `ssr` and resemble method names seen in programming.
 
+1. [[Public HTTP API|API Docs#Public HTTP API]]
+2. [[WS API|API Docs#WS API]]
+3. [[Example|API Docs#Example]]
+
 ## Public HTTP API
 
 The public HTTP offers two endpoints. One for creating a lobby and one for joining it.
@@ -37,7 +41,7 @@ As a result you get a json object containing the following:
 
 On top of that the cookie `Usersession` gets set.
 
-## /v1/enterLobby
+### /v1/enterLobby
 
 **Header**
 
@@ -62,7 +66,7 @@ As a result you get a json object containing the following:
 
 On top of that the cookie `Usersession` gets set.
 
-## /v1/ws
+### /v1/ws
 
 This endpoint establishes the websocket connection necessary for all major game functionality.
 
@@ -75,3 +79,98 @@ This endpoint requires a valid usersession in the `Usersession` field of the hea
 | Name | Description | Type |
 | - | - | - |
 | lobby_id | ID of the lobby to establish a websocket connection for. | A valid UUID previously sent by the API. |
+
+## WS API
+
+The websocket API is required for all major game functionality such as receiving relevant events, drawing and guessing.
+
+### Objects
+
+#### Wordhint
+
+Each wordhint represents a letter of the currently chosen word. A word hint object looks like this:
+
+| Name | Description |
+| - | - |
+| character | The character hinted or `0` if this character has not been revealed |
+| Underline | An indication whether this character should be displayed as underlined. Indicating that it is relevant for the word. Characters such as `-`, `_` or ` ` should always be displayed.`. |
+
+#### Player
+
+A player contains the following fields:
+
+| Name | Description |
+| - | - |
+| id | The internal ID of this player. |
+| name | The dispalyname of this player. |
+| score | The current score for this game. |
+| connected | Whether the player is currently connected or disconnected. |
+| lastScore | The score received last turn. An integral number beteween `0` and `0+`. |
+| rank | How the player currently ranks according to everyones score. |
+| state | One of the following: `drawing`, `standby` or `guessing`. |
+
+| Name | Description |
+| - | - |
+| playerId | Your own player ID. |
+| drawing | A boolean indicating whether you are currently drawing |
+| round | The current round (progression) of the lobby. |
+| maxRound | The round after which the game ends. |
+| roundEndTime | A unix timestamp in milliseconds indicating when the time of the current round runs out. |
+| wordHints | An array of  [[word hints|API Docs#Wordhint]]. If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. See the explanation of word hints below. |
+| players | A list of all players in this lobby. See the explanation of players below. |
+| currentDrawing | An array of drawing instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
+
+
+### Events
+
+All events generally contain two fields on the root level. The `type`, determining the kind of the event and the `data` field, which content can be determined depending on the `type` field. There might also be events where the `data` field is empty.
+
+#### Ready
+
+The ready event sends you all relevant data right after the connection has been established.
+
+It contains the following:
+
+
+
+
+### Commands
+
+
+
+## Example
+
+Here's a little example written in Go. It creates a new lobby and establishes a websocket connection.
+
+```go
+func main() {
+	//This example doesn't do error handling!
+
+	//Create new lobby. This will return the ID of the newly created lobby.
+	r, _ := http.PostForm("http://localhost:8080/v1/lobby", url.Values{
+		"username":             {"Marcel"},
+		"language":             {"english"},
+		"max_players":          {"24"},
+		"drawing_time":         {"120"},
+		"rounds":               {"5"},
+		"custom_words_chance":  {"50"},
+		"enable_votekick":      {"true"},
+		"clients_per_ip_limit": {"1"},
+	})
+
+	lobbyId := responseToString(r)
+	//The usersession gets stored in a cookie
+	userSession := r.Cookies()[0].Value
+	log.Println("Created lobby: " + lobbyId)
+	log.Println("Usersession: " + userSession)
+
+	//Connecting the socket by setting the Usersession and dialing.
+	u := &url.URL{Scheme: "ws", Host: "localhost:8080", Path: "/v1/ws", RawQuery: "lobby_id=" + lobbyId}
+	header := make(http.Header)
+	header["Usersession"] = []string{userSession}
+	socketConnection, _, _ := websocket.DefaultDialer.Dial(u.String(), header)
+	defer socketConnection.Close()
+
+	//Do stuff with connection ...
+}
+```
