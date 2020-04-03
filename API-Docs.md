@@ -6,6 +6,9 @@ All paths in the internal API start with `ssr` and resemble method names seen in
 1. [[Public HTTP API|API Docs#Public HTTP API]]
 2. [[WS API|API Docs#WS API]]
 3. [[Example|API Docs#Example]]
+  2. [[Objects|API Docs#Objects]]
+  2. [[Receivable Events|API Docs#Receivable Events]]
+  3. [[Sendable Events|API Docs#Sendable Events]]
 
 ## Public HTTP API
 
@@ -109,6 +112,37 @@ A player contains the following fields:
 | rank | How the player currently ranks according to everyones score. |
 | state | One of the following: `drawing`, `standby` or `guessing`. |
 
+#### Fill
+
+This represents the usage of the fill bucket on the canvas.
+
+| Name | Description |
+| - | - |
+| x | The unscaled X coordinate on the canvas. |
+| y | The unscaled Y coordinate on the canvas. |
+| color | The color which to fill with. This is in the format `#rrggbb`. |
+
+#### Line
+
+This represents a line drawn by a player.
+
+| Name | Description |
+| - | - |
+| fromX | The unscaled X coordinate on the canvas where the line starts. |
+| fromY | The unscaled Y coordinate on the canvas where the line starts. |
+| toX | The unscaled X coordinate on the canvas where the line ends. |
+| toY | The unscaled Y coordinate on the canvas where the line ends |
+| color | The color which to draw the line with. This is in the format `#rrggbb`. |
+| lineWidth | The thickness of the line. |
+
+### Receivable events
+
+All events generally contain two fields on the root level. The `type`, determining the kind of the event and the `data` field, which content can be determined depending on the `type` field. There might also be events where the `data` field is empty.
+
+#### ready
+
+The ready event sends you all relevant data right after the connection has been established.
+
 | Name | Description |
 | - | - |
 | playerId | Your own player ID. |
@@ -116,27 +150,61 @@ A player contains the following fields:
 | round | The current round (progression) of the lobby. |
 | maxRound | The round after which the game ends. |
 | roundEndTime | A unix timestamp in milliseconds indicating when the time of the current round runs out. |
-| wordHints | An array of  [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. See the explanation of word hints below. |
-| players | A list of all players in this lobby. See the explanation of players below. |
-| currentDrawing | An array of drawing instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
+| wordHints | An array of  [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. |
+| players | A list of all [players](#Player) in this lobby. |
+| currentDrawing | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
 
+#### next-turn
 
-### Events
+TODO
 
-All events generally contain two fields on the root level. The `type`, determining the kind of the event and the `data` field, which content can be determined depending on the `type` field. There might also be events where the `data` field is empty.
+#### update-players
 
-#### Ready
+TODO
 
-The ready event sends you all relevant data right after the connection has been established.
+#### update-wordhint
 
-It contains the following:
+TODO
 
+#### message
 
+TODO
 
+#### non-guessing-player-message
 
-### Commands
+TODO
 
+#### system-message
 
+TODO
+
+#### line
+
+TODO 
+
+#### fill
+
+TODO
+
+#### clear-drawing-board
+
+This event signals that the player that is currently drawing has cleared the canvas.
+
+#### your-turn
+
+This event doesn't contain any data and signals that you are now allowed to draw, since you are the drawer and a word has been chosen.
+
+#### prompt-words
+
+This event signals you that you are now allowed to choose a word.
+
+TODO How to choose.
+
+#### set-canvas
+
+### Sendable events
+
+TODO
 
 ## Example
 
