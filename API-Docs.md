@@ -6,9 +6,9 @@ All paths in the internal API start with `ssr` and resemble method names seen in
 1. [[Public HTTP API|API Docs#Public HTTP API]]
 2. [[WS API|API Docs#WS API]]
 3. [[Example|API Docs#Example]]
-  2. [[Objects|API Docs#Objects]]
-  2. [[Receivable Events|API Docs#Receivable Events]]
-  3. [[Sendable Events|API Docs#Sendable Events]]
+    1. [[Objects|API Docs#Objects]]
+    2. [[Receivable Events|API Docs#Receivable Events]]
+    3. [[Sendable Events|API Docs#Sendable Events]]
 
 ## Public HTTP API
 
