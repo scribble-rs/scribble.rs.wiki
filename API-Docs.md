@@ -192,19 +192,30 @@ This event signals that the player that is currently drawing has cleared the can
 
 #### your-turn
 
-This event doesn't contain any data and signals that you are now allowed to draw, since you are the drawer and a word has been chosen.
-
-#### prompt-words
-
-This event signals you that you are now allowed to choose a word.
-
-TODO How to choose.
+This event signals that it's not your turn to choose and draw a word. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
 
 #### set-canvas
 
 ### Sendable events
 
-TODO
+#### Drawing
+
+The sendable drawing events are the same as the as the ones you receive. Meaning [clear-drawing-board](#clear-drawing-board), [line](#line) and [fill](#fill).
+
+#### Choose-word
+
+This event will select the current word for the lobby. It can only be send by the lobbies drawer.
+
+It expects the word to be selected by the index of the words presented in the `your-turn` event. The index starts at `0`.
+
+**Example**
+
+```js
+socket.send(JSON.stringify({
+  type: "choose-word",
+  data: 0
+}));
+```
 
 ## Example
 
