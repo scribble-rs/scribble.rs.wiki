@@ -156,35 +156,35 @@ The ready event sends you all relevant data right after the connection has been 
 
 #### next-turn
 
-TODO
+This event is basically a smaller version of the [`ready`](#ready) event and only contains the fields `roundEndTime`, `players` and `round`.
 
 #### update-players
 
-TODO
+This event gives you an updated list of the currently participating players. This also contains disconnected players. The objects are of type [Player](#Player).
 
 #### update-wordhint
 
-TODO
+This event is a personalized event and contains the word hints that you are allowed to see. It's an array of sorted word hints. The objects are of type [Wordhint](#Wordhint)
 
 #### message
 
-TODO
+This represents a message by a player that is not drawing and hasn't finished guessing. It contains the fields `author` and `content`, which are both strings.
 
 #### non-guessing-player-message
 
-TODO
+This represents a message sent by a player that has either already guessed the word, or is the one who's been drawing it. Just like [`message`](#message), it contains an `author` field and a `content` field.
 
 #### system-message
 
-TODO
+This represents a chat-message sent by the backend. The `data` field of the event contains the message content as a string.
 
 #### line
 
-TODO 
+See [Line](#Line).
 
 #### fill
 
-TODO
+See [Fill](#Fill).
 
 #### clear-drawing-board
 
@@ -193,8 +193,6 @@ This event signals that the player that is currently drawing has cleared the can
 #### your-turn
 
 This event signals that it's not your turn to choose and draw a word. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
-
-#### set-canvas
 
 ### Sendable events
 
