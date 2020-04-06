@@ -146,7 +146,8 @@ The ready event sends you all relevant data right after the connection has been 
 | Name | Description |
 | - | - |
 | playerId | Your own player ID. |
-| drawing | A boolean indicating whether you are currently drawing |
+| drawing | A boolean indicating whether you are currently drawing. |
+| ownerId | ID of the player that owns the lobby (mostly the creator). |
 | round | The current round (progression) of the lobby. |
 | maxRound | The round after which the game ends. |
 | roundEndTime | A unix timestamp in milliseconds indicating when the time of the current round runs out. |
@@ -195,6 +196,10 @@ This event signals that the player that is currently drawing has cleared the can
 This event signals that it's not your turn to choose and draw a word. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
 
 ### Sendable events
+
+#### Start
+
+The `start` event contains no `data`-field and can only be sent by the lobby owner. Whether you are the owner or not can be found out by comparing your own ID to the owners ID. You receive both in the [`ready`](#Ready) object.
 
 #### Drawing
 
