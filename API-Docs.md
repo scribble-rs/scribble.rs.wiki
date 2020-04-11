@@ -1,4 +1,4 @@
-The scribble.rs API consists of an HTTP interface and a websocket interface.
+The scribble.rs API consists of an HTTP interface and a WebSocket interface.
 The HTTP interface has two usecases. One being the server side rendered parts of the official web client and the other the REST-API usable by external applications.
 
 All paths in the internal API start with `ssr` and resemble method names seen in programming.
@@ -34,7 +34,7 @@ This method creates a new lobby.
 
 **Answer**
 
-As a result you get a json object containing the following:
+As a result you get a JSON object containing the following:
 
 | Name | Value |
 | - | - |
@@ -42,13 +42,14 @@ As a result you get a json object containing the following:
 | drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
 | drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
 
-On top of that the cookie `Usersession` gets set.
+On top of that the cookie `usersession` gets set.
 
-### /v1/enterLobby
+### /v1/lobby/player
 
 **Header**
 
-Entering a lobby as an existing player (rejoining) requires the header value `Usersession` to be set to your previous usersession value.
+Entering a lobby as an existing player (rejoining) requires the header value `usersession` to be set to your previous user session value.
+The `lobby_id` parameter must be set in the URI with a valid UUID returned by the API previously.
 
 **Query Parameters**
 
@@ -59,7 +60,7 @@ Entering a lobby as an existing player (rejoining) requires the header value `Us
 
 **Answer**
 
-As a result you get a json object containing the following:
+As a result you get a JSON object containing the following:
 
 | Name | Value |
 | - | - |
@@ -67,17 +68,19 @@ As a result you get a json object containing the following:
 | drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
 | drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
 
-On top of that the cookie `Usersession` gets set.
+On top of that the cookie `usersession` gets set.
 
 ### /v1/ws
 
-This endpoint establishes the websocket connection necessary for all major game functionality.
+This endpoint establishes the WebSocket connection necessary for all major game functionality.
 
 **Header**
 
-This endpoint requires a valid usersession in the `Usersession` field of the header.
+This endpoint requires a valid user session in the `usersession` field of the header.
 
 **Paramters**
+
+All parameters must be set in the URI.
 
 | Name | Description | Type |
 | - | - | - |
@@ -105,7 +108,7 @@ A player contains the following fields:
 | Name | Description |
 | - | - |
 | id | The internal ID of this player. |
-| name | The dispalyname of this player. |
+| name | The dispaly name of this player. |
 | score | The current score for this game. |
 | connected | Whether the player is currently connected or disconnected. |
 | lastScore | The score received last turn. An integral number beteween `0` and `0+`. |
