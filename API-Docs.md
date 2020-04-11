@@ -108,7 +108,7 @@ A player contains the following fields:
 | Name | Description |
 | - | - |
 | id | The internal ID of this player. |
-| name | The dispaly name of this player. |
+| name | The display name of this player. |
 | score | The current score for this game. |
 | connected | Whether the player is currently connected or disconnected. |
 | lastScore | The score received last turn. An integral number beteween `0` and `0+`. |
