@@ -150,7 +150,7 @@ The ready event sends you all relevant data right after the connection has been 
 | ownerId | ID of the player that owns the lobby (mostly the creator). |
 | round | The current round (progression) of the lobby. |
 | maxRound | The round after which the game ends. |
-| roundEndTime | A unix timestamp in milliseconds indicating when the time of the current round runs out. |
+| roundEndTime | Amount of milliseconds before the current round runs out. |
 | wordHints | An array of  [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. |
 | players | A list of all [players](#Player) in this lobby. |
 | currentDrawing | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
