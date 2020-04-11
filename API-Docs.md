@@ -225,6 +225,24 @@ socket.send(JSON.stringify({
 Here's a little example written in Go. It creates a new lobby and establishes a websocket connection.
 
 ```go
+package main
+
+import (
+	"encoding/json"
+	"io/ioutil"
+	"log"
+	"net/http"
+	"net/url"
+
+	"github.com/gorilla/websocket"
+)
+
+type LobbyData struct {
+	LobbyID                string `json:"lobbyId"`
+	DrawingBoardBaseWidth  int    `json:"drawingBoardBaseWidth"`
+	DrawingBoardBaseHeight int    `json:"drawingBoardBaseHeight"`
+}
+
 func main() {
 	//This example doesn't do error handling!
 
@@ -240,14 +258,17 @@ func main() {
 		"clients_per_ip_limit": {"1"},
 	})
 
-	lobbyId := responseToString(r)
+	rawData, _ := ioutil.ReadAll(r.Body)
+	lobbyData := &LobbyData{}
+	json.Unmarshal(rawData, lobbyData)
+
 	//The usersession gets stored in a cookie
 	userSession := r.Cookies()[0].Value
-	log.Println("Created lobby: " + lobbyId)
+	log.Println("Created lobby: " + lobbyData.LobbyID)
 	log.Println("Usersession: " + userSession)
 
 	//Connecting the socket by setting the Usersession and dialing.
-	u := &url.URL{Scheme: "ws", Host: "localhost:8080", Path: "/v1/ws", RawQuery: "lobby_id=" + lobbyId}
+	u := &url.URL{Scheme: "ws", Host: "localhost:8080", Path: "/v1/ws", RawQuery: "lobby_id=" + lobbyData.LobbyID}
 	header := make(http.Header)
 	header["Usersession"] = []string{userSession}
 	socketConnection, _, _ := websocket.DefaultDialer.Dial(u.String(), header)
