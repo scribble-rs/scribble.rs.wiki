@@ -113,7 +113,7 @@ A player contains the following fields:
 | connected | Whether the player is currently connected or disconnected. |
 | lastScore | The score received last turn. An integral number beteween `0` and `0+`. |
 | rank | How the player currently ranks according to everyones score. |
-| state | One of the following: `drawing`, `standby` or `guessing`. |
+| state | One of the following: `0 = guessing`, `1 = drawing` or `2 = standby`. |
 
 #### Fill
 
