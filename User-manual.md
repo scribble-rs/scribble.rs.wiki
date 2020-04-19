@@ -37,7 +37,6 @@ Currently the following commands are avilable:
 
 | Command | Description | Who can use it |
 | - | - | - |
-| `!kick` | Votes to kick the player that is currently drawing. | Everyone, except for the person that is drawing. |
-| `!nick` | Changes your username. If no additional argument has been supplied, e.g. just `!nick`, you will get a new random name. If you pass a parameter, for example `!nick Marcel`, your name will be set to `Marcel`. If you quote the name, you can also use names that contain spaces, for example `!nick "Hello World"`. | Everyone |
-| `!start` | Starts the game. | Only the creator of the lobby. |
 | `!setmp` | This will change the maximum allowed amount of players in the lobby. For example: `!setmp 5`. | Only the creator of the lobby. |
+
+**I intend to delete this command a make a UI for it, just like I did for the other commands.**
