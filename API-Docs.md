@@ -157,6 +157,7 @@ The ready event sends you all relevant data right after the connection has been 
 | wordHints | An array of  [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. |
 | players | A list of all [players](#Player) in this lobby. |
 | currentDrawing | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
+| gameState | One of: unstarted,gameOver or ongoing |
 
 #### next-turn
 
@@ -197,6 +198,10 @@ This event signals that the player that is currently drawing has cleared the can
 #### your-turn
 
 This event signals that it's not your turn to choose and draw a word. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
+
+#### correct-guess
+
+Sent if any player guesses the word correctly. The event data is simply the players `id`.
 
 ### Sendable events
 
