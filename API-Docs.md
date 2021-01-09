@@ -23,7 +23,7 @@ This method creates a new lobby.
 | Query Parameter | Description | Type |
 | - | - | - |
 | username | Determines the username displayed ingame. If the name is too long, it gets trimmed. | A string of a length from `1` to `30`. |
-| language | Selects the word set used in the lobby. | One of `english`, `italian` or `german`. |
+| language | Selects the word set used in the lobby. | One of `english`, `italian` or `german`, `french`, `dutch`. |
 | max_players | Determines the maximum amount of people that can join | An integral number between `2` and `24`. |
 | drawing_time | Determines the amount of seconds that a player has time to choose a word. | An integral number between `60` and `300` |
 | rounds | Amount of rounds that the game takes to complete. | An integral number between `1` and `20`. |
@@ -31,6 +31,7 @@ This method creates a new lobby.
 | custom_words_chance | Determines how often the custom word pool gets accessed. | An integral number between `1` and `100`. |
 | enable_votekick | Decides whether players can kick each other by voting. | Either `true` or `false`. |
 | clients_per_ip_limit | Decides how many players can have the same IP in one lobby. | An integral number between `1` and `24`. |
+| public | Decides whether this lobby is published on the lobby list. |
 
 **Answer**
 
@@ -99,7 +100,7 @@ Each wordhint represents a letter of the currently chosen word. A word hint obje
 | Name | Description |
 | - | - |
 | character | The character hinted or `0` if this character has not been revealed |
-| Underline | An indication whether this character should be displayed as underlined. Indicating that it is relevant for the word. Characters such as `-`, `_` or ` ` should always be displayed.`. |
+| underline | An indication whether this character should be displayed as underlined. Indicating that it is relevant for the word. Characters such as `-`, `_` or ` ` should always be displayed.`. |
 
 #### Player
 
@@ -111,9 +112,9 @@ A player contains the following fields:
 | name | The display name of this player. |
 | score | The current score for this game. |
 | connected | Whether the player is currently connected or disconnected. |
-| lastScore | The score received last turn. An integral number beteween `0` and `0+`. |
-| rank | How the player currently ranks according to everyones score. |
-| state | One of the following: `0 = guessing`, `1 = drawing` or `2 = standby`. |
+| lastScore | The score received last turn. An integral number between `0` and `0+`. |
+| rank | How the player currently ranks in comparison to other players score. |
+| state | One of the following: `guessing`, `drawing` or `standby`. |
 
 #### Fill
 
