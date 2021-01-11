@@ -150,7 +150,7 @@ The ready event sends you all relevant data right after the connection has been 
 | Name | Description |
 | - | - |
 | playerId | Your own player ID. |
-| drawing | A boolean indicating whether you are currently drawing. |
+| allowDrawing | A boolean indicating whether you are currently drawing. |
 | ownerId | ID of the player that owns the lobby (mostly the creator). |
 | round | The current round (progression) of the lobby. |
 | maxRound | The round after which the game ends. |
