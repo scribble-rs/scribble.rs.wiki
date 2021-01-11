@@ -192,6 +192,11 @@ See [Line](#Line).
 
 See [Fill](#Fill).
 
+#### drawing
+
+This event is received after sending the [`request-drawing`](#request-drawing) event.
+The return value is an array containing [line](#line) and [fill](#fill) events that have to be applied to the canvas in order.
+
 #### clear-drawing-board
 
 This event signals that the player that is currently drawing has cleared the canvas.
@@ -206,15 +211,15 @@ Sent if any player guesses the word correctly. The event data is simply the play
 
 ### Sendable events
 
-#### Start
+#### start
 
 The `start` event contains no `data`-field and can only be sent by the lobby owner. Whether you are the owner or not can be found out by comparing your own ID to the owners ID. You receive both in the [`ready`](#Ready) object.
 
-#### Drawing
+#### clear-drawing-board, line, fill
 
 The sendable drawing events are the same as the as the ones you receive. Meaning [clear-drawing-board](#clear-drawing-board), [line](#line) and [fill](#fill).
 
-#### Choose-word
+#### choose-word
 
 This event will select the current word for the lobby. It can only be send by the lobbies drawer.
 
@@ -226,6 +231,48 @@ It expects the word to be selected by the index of the words presented in the `y
 socket.send(JSON.stringify({
   type: "choose-word",
   data: 0
+}));
+```
+
+#### name-change
+
+This event allows you to change your own display name. In the web client, this name will be persisted in your browser in form of a cookie, so that upon the next connection, the server automatically reuses your previous name. The `data` field has to be your desired name.
+Depending on your input, the server might manipulate your name. Names longer than `30` characters are truncated.
+By passing an empty string in the `data` field, you can reset your name to a random pet name.
+Valid control character sequences, such as `<b>` are escaped and might therefore internally increase the length of your name.
+
+**Example**
+
+```js
+socket.send(JSON.stringify({
+  type: "name-change",
+  data: "Kevin"
+}));
+```
+
+```js
+socket.send(JSON.stringify({
+  type: "name-change",
+  data: ""
+}));
+```
+
+#### request-drawing
+
+This event can be sent if for some reason the drawing data on the client has been lost.
+The `data` field can be left empty. The drawing will be sent in form of the [`drawing`](#drawing) event.
+
+#### kick-vote
+
+This allows you to cast your vote in favour of kicking a fellow player.
+The `data` field has to be filled with the targets `playerId`.
+
+**Example**
+
+```js
+socket.send(JSON.stringify({
+  type: "vote-kick",
+  data: "713efb69-95f2-4532-a093-ee37f100d0bf"
 }));
 ```
 
