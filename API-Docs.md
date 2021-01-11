@@ -210,6 +210,19 @@ This event signals that it's not your turn to choose and draw a word. As soon as
 
 Sent if any player guesses the word correctly. The event data is simply the players `id`.
 
+#### kick-vote
+
+This event is used to signal that one or more player wishes to kick another player from the lobby.
+
+| Name | Description |
+| - | - |
+| playerId | Player to potentially kick. |
+| playerName | The players name (convenience field) |
+| voteCount | How many players currently wish to kick the player. |
+| requiredVoteCount | How many votes are overall necessary to kick the player. |
+
+If `voteCount` is bigger than or equal to `requiredVoteCount`, the player will get kicked and the event should be treated as such. A full player list update will be sent either way.
+
 ### Sendable events
 
 #### start
