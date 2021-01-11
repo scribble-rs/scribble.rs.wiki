@@ -151,6 +151,7 @@ The ready event sends you all relevant data right after the connection has been 
 | - | - |
 | playerId | Your own player ID. |
 | allowDrawing | A boolean indicating whether you are currently drawing. |
+| votekickEnabled | Decides whether players can vote to kick others. |
 | ownerId | ID of the player that owns the lobby (mostly the creator). |
 | round | The current round (progression) of the lobby. |
 | maxRound | The round after which the game ends. |
