@@ -165,6 +165,9 @@ The ready event sends you all relevant data right after the connection has been 
 
 This event is basically a smaller version of the [`ready`](#ready) event and only contains the fields `roundEndTime`, `players` and `round`.
 
+In additional to the fields borrowed from the [`ready`](#ready) event, there's the `previousWord` field.
+If a next-turn event signals the start of the first turn, this field is set to `null`, otherwise it is set to either the previous word, or an empty string if no word was chosen.
+
 #### update-players
 
 This event gives you an updated list of the currently participating players. This also contains disconnected players. The objects are of type [Player](#Player).
