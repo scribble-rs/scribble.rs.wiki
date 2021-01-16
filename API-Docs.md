@@ -145,7 +145,8 @@ All events generally contain two fields on the root level. The `type`, determini
 
 #### ready
 
-The ready event sends you all relevant data right after the connection has been established.
+The ready event contains all data needed in order to correctly portray the lobby state.
+This event is sent on connect, reconnect and the end of a game, e.g. when all rounds have been played out.
 
 | Name | Description |
 | - | - |
