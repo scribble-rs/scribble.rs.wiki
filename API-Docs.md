@@ -224,6 +224,16 @@ This event is used to signal that one or more player wishes to kick another play
 | voteCount | How many players currently wish to kick the player. |
 | requiredVoteCount | How many votes are overall necessary to kick the player. |
 
+#### owner-change
+
+This event occurs when the lobby owner (,initially the creator, ) changes.
+The owner has rights to change settings during the match.
+
+| Name | Description |
+| - | - |
+| playerId | Player to potentially kick. |
+| playerName | The players name (convenience field) |
+
 If `voteCount` is bigger than or equal to `requiredVoteCount`, the player will get kicked and the event should be treated as such. A full player list update will be sent either way.
 
 ### Sendable events
