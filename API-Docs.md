@@ -230,6 +230,11 @@ This event is used to signal that one or more player wishes to kick another play
 This event occurs when the lobby owner (,initially the creator, ) changes.
 The owner has rights to change settings during the match.
 
+#### drawer-kicked
+
+This event signals that the drawer has been kicked, which implies that all points gained this round have been redacted.
+There is no data in this event.
+
 | Name | Description |
 | - | - |
 | playerId | Player to potentially kick. |
