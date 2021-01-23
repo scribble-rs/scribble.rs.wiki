@@ -3,16 +3,16 @@ The HTTP interface has two usecases. One being the server side rendered parts of
 
 All paths in the internal API start with `ssr` and resemble method names seen in programming.
 
-1. [[Public HTTP API|API Docs#Public HTTP API]]
+1. [[HTTP API|API Docs#Public HTTP API]]
 2. [[WS API|API Docs#WS API]]
 3. [[Example|API Docs#Example]]
     1. [[Objects|API Docs#Objects]]
     2. [[Receivable Events|API Docs#Receivable Events]]
     3. [[Sendable Events|API Docs#Sendable Events]]
 
-## Public HTTP API
+## HTTP API
 
-The public HTTP offers two endpoints. One for creating a lobby and one for joining it.
+The HTTP API offers two endpoints. One for creating a lobby and one for joining it.
 
 ### /v1/lobby
 
