@@ -14,6 +14,18 @@ All paths in the internal API start with `ssr` and resemble method names seen in
 
 The HTTP API offers two endpoints. One for creating a lobby and one for joining it.
 
+### LobbyData object
+
+| Name | Value |
+| - | - |
+| lobbyId | ID of the newly created Lobby. |
+| drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
+| drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
+| minBrushSize | Minimum brush size in pixels. |
+| maxBrushSize | Maximum brush size in pixels. |
+| suggestedBrushSizes | An array with different brushsizes suggested for the client. The array is ordered from low to high and doesn't have to be obeyed. |
+| canvasColor | The initial / empty color of the canvas. In browser white is usually the default, this might differ in other frameworks. The value is an array containing R, G and B. |
+
 ### /v1/lobby
 
 This method creates a new lobby.
@@ -35,13 +47,7 @@ This method creates a new lobby.
 
 **Answer**
 
-As a result you get a JSON object containing the following:
-
-| Name | Value |
-| - | - |
-| lobbyId | ID of the newly created Lobby. |
-| drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
-| drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
+As a result you get a [LobbyData object](#lobbydata-object).
 
 On top of that the cookie `usersession` gets set.
 
@@ -61,13 +67,7 @@ The `lobby_id` parameter must be set in the URI with a valid UUID returned by th
 
 **Answer**
 
-As a result you get a JSON object containing the following:
-
-| Name | Value |
-| - | - |
-| lobbyId | ID of the newly created Lobby. |
-| drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
-| drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
+As a result you get a [LobbyData object](#lobbydata-object).
 
 On top of that the cookie `usersession` gets set.
 
