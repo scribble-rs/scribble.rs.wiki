@@ -155,7 +155,7 @@ This event is sent on connect, reconnect and the end of a game, e.g. when all ro
 | votekickEnabled | Decides whether players can vote to kick others. |
 | ownerId | ID of the player that owns the lobby (mostly the creator). |
 | round | The current round (progression) of the lobby. |
-| maxRound | The round after which the game ends. |
+| maxRounds | The round after which the game ends. |
 | roundEndTime | Amount of milliseconds before the current round runs out. |
 | wordHints | An array of  [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. |
 | players | A list of all [players](#Player) in this lobby. |
@@ -208,7 +208,7 @@ This event signals that the player that is currently drawing has cleared the can
 
 #### your-turn
 
-This event signals that it's not your turn to choose and draw a word. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
+This event signals that it's now your turn to choose and draw a word. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
 
 #### correct-guess
 
