@@ -169,6 +169,15 @@ This event is basically a smaller version of the [`ready`](#ready) event and onl
 In additional to the fields borrowed from the [`ready`](#ready) event, there's the `previousWord` field.
 If a next-turn event signals the start of the first turn, this field is set to `null`, otherwise it is set to either the previous word, or an empty string if no word was chosen.
 
+#### name-change
+
+If a players name changes, a `name-change` event gets broadcasted to all connected players.
+
+| Name | Description |
+| - | - |
+| playerId | Player which had a namechange occur. |
+| playerName | The players new name |
+
 #### update-players
 
 This event gives you an updated list of the currently participating players. This also contains disconnected players. The objects are of type [Player](#Player).
