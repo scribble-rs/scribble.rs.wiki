@@ -58,7 +58,7 @@ Creates a new lobby.
 | custom_words_chance | Determines how often the custom word pool gets accessed. | An integral number between `1` and `100`. |
 | enable_votekick | Decides whether players can kick each other by voting. | Either `true` or `false`. |
 | clients_per_ip_limit | Decides how many players can have the same IP in one lobby. | An integral number between `1` and `24`. |
-| public | Decides whether this lobby is published on the lobby list. |
+| public | Decides whether this lobby is published on the lobby list. | A boolean. |
 
 **Answer**
 
@@ -69,6 +69,43 @@ On top of that the cookie `usersession` gets set.
 #### /v1/lobby - GET request
 
 Returns all publicly available lobbies.
+
+Returns an array of `LobbyEntry` objects.
+
+##### LobbyEntry
+
+| Name | Description | Type |
+| - | - | - |
+| id | Lobby ID | string (UUID v4)
+| playerCount | Currently occupied player slots. | An integral number. |
+| maxPlayers | Maximum count of allowed players | An integral number. |
+| round | Current round progression | An integral number. |
+| maxRounds | How many rounds til the game is over.  | An integral number. |
+| drawingTime | Time that each player has in order to chose a word and draw it. | An integral number. |
+| customWords | Whether custom words were entered or not. | A boolean. |
+| votekick | Whether votekicking players via majority vote is allowed | A boolean. |
+| maxClientsPerIp | How many players are allowed to join from the same IP / network. | An integral number. |
+| wordpack | Which word (language) pack has been used | string |
+
+#### /v1/lobby - PATCH request
+
+Allows editing specific lobby settings after lobby creation.
+
+**Parameters**
+
+| Query Parameter | Description | Type |
+| - | - | - |
+| max_players | Determines the maximum amount of people that can join | An integral number between `2` and `24`. |
+| custom_words_chance | Determines how often the custom word pool gets accessed. | An integral number between `1` and `100`. |
+| enable_votekick | Decides whether players can kick each other by voting. | Either `true` or `false`. |
+| clients_per_ip_limit | Decides how many players can have the same IP in one lobby. | An integral number between `1` and `24`. |
+| public | Decides whether this lobby is published on the lobby list. | A boolean. |
+
+**Answer**
+
+If any errors occur, the body contains an error of error messages.
+
+This endpoint also triggers a `lobby-settings-changed` WS-Event which contains the same fields.
 
 ### /v1/lobby/player
 
