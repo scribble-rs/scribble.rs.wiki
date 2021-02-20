@@ -19,6 +19,14 @@ The HTTP API offers two endpoints. One for creating a lobby and one for joining 
 | Name | Value |
 | - | - |
 | lobbyId | ID of the newly created Lobby. |
+| minDrawingTime | Lower bound for the drawing time setting. |
+| maxDrawingTime | Upper bound for the drawing time setting. |
+| minRounds | Lower bound for the rounds setting. |
+| maxRounds | Upper bound for the rounds setting. |
+| minMaxPlayers | Lower bound for the maxPlayers setting. |
+| maxMaxPlayers | Upper bound for the maxPlayers setting. |
+| minClientsPerIpLimit | Lower bound for clientsPerIpLimit setting. |
+| maxClientsPerIpLimit | Upper bound for clientsPerIpLimit setting. |
 | drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
 | drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
 | minBrushSize | Minimum brush size in pixels. |
