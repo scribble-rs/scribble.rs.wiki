@@ -12,7 +12,7 @@ All paths in the internal API start with `ssr` and resemble method names seen in
 
 ## HTTP API
 
-The HTTP API offers two endpoints. One for creating a lobby and one for joining it.
+The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`.
 
 ### LobbyData object
 
@@ -27,6 +27,11 @@ The HTTP API offers two endpoints. One for creating a lobby and one for joining 
 | maxMaxPlayers | Upper bound for the maxPlayers setting. |
 | minClientsPerIpLimit | Lower bound for clientsPerIpLimit setting. |
 | maxClientsPerIpLimit | Upper bound for clientsPerIpLimit setting. |
+| maxPlayers | Maximum amount of players allowed to join. |
+| public | Whether the lobby can be found and join via the public lobby list. |
+| enableVotekick | Whether people are allows to kick eachother via majority votes. |
+| customWordsChance | Chance in percent of how likely a proposed word is a custom word. |
+| clientsPerIpLimit | Defines how many players in the lobby are allowed to join from the same IP / Network. |
 | drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
 | drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
 | minBrushSize | Minimum brush size in pixels. |
@@ -36,13 +41,15 @@ The HTTP API offers two endpoints. One for creating a lobby and one for joining 
 
 ### /v1/lobby
 
-This method creates a new lobby.
+#### /v1/lobby - POST/PUT request
+
+Creates a new lobby.
 
 **Parameters**
 
 | Query Parameter | Description | Type |
 | - | - | - |
-| username | Determines the username displayed ingame. If the name is too long, it gets trimmed. | A string of a length from `1` to `30`. |
+| username | Determines the creators username. If the name is too long, it gets trimmed. | A string of a length from `1` to `30`. |
 | language | Selects the word set used in the lobby. | One of `english`, `italian` or `german`, `french`, `dutch`. |
 | max_players | Determines the maximum amount of people that can join | An integral number between `2` and `24`. |
 | drawing_time | Determines the amount of seconds that a player has time to choose a word. | An integral number between `60` and `300` |
@@ -58,6 +65,10 @@ This method creates a new lobby.
 As a result you get a [LobbyData object](#lobbydata-object).
 
 On top of that the cookie `usersession` gets set.
+
+#### /v1/lobby - GET request
+
+Returns all publicly available lobbies.
 
 ### /v1/lobby/player
 
