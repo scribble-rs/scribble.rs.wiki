@@ -300,13 +300,6 @@ The owner has rights to change settings during the match.
 This event signals that the drawer has been kicked, which implies that all points gained this round have been redacted.
 There is no data in this event.
 
-| Name | Description |
-| - | - |
-| playerId | Player to potentially kick. |
-| playerName | The players name (convenience field) |
-
-If `voteCount` is bigger than or equal to `requiredVoteCount`, the player will get kicked and the event should be treated as such. A full player list update will be sent either way.
-
 ### Sendable events
 
 #### start
