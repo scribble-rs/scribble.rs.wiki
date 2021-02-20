@@ -3,4 +3,6 @@ Selfhosting is rather easy, as there's no dependencies on any other applications
 What you might though, is HTTPS, however, scribble.rs doesn't support this at the moment.
 A workaround is to use a webserver that offers reverse proxying, such as nginx.
 
+[wiki/reverse-proxy-(nginx)](Check here for example configuration.)
+
 If you are hosting scribble.rs on a domain that already houses a website, you can define a custom URL path, by setting the environment variable `ROOT_PATH` to `/scribblers` or whatever you want.
