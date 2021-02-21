@@ -8,6 +8,10 @@ If you are going with VS Code, install the official Golang extension and you'll 
 
 If you are not using VS Code, please either manually format your code with `gofmt -w -s FILES` or setup your IDE / editor to do so for you.
 
+## Tests
+
+Before you commit anything or make a PR, please always run tests via `go test ./...`.
+
 ## Tools
 
 The `tools/` folder in the workspace contains things that aren't part of the application but can be used to aid in development one way or another. Feel free to add useful tools via PRs.
