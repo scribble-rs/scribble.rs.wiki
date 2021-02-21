@@ -10,6 +10,8 @@ All paths in the internal API start with `ssr` and resemble method names seen in
     2. [[Receivable Events|API Docs#Receivable Events]]
     3. [[Sendable Events|API Docs#Sendable Events]]
 
+**NOTE: All APIs are unstable and could change any time. This will change with the release of v1.0.0 of scribble.rs**
+
 ## HTTP API
 
 The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`.
