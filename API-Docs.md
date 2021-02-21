@@ -48,18 +48,18 @@ Creates a new lobby.
 
 **Parameters**
 
-| Query Parameter      | Description                                                                 | Type                                                                   |
-| -------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| language             | Selects the word set used in the lobby.                                     | One of `english`, `italian` or `german`, `french`, `dutch`.            |
-| drawing_time         | Determines the amount of seconds that a player has time to choose a word.   | An integral number between `60` and `300`                              |
-| rounds               | Amount of rounds that the game takes to complete.                           | An integral number between `1` and `20`.                               |
-| max_players          | Determines the maximum amount of people that can join                       | An integral number between `2` and `24`.                               |
-| custom_words         | Custom words to use instead of or on top of the word set.                   | A comma separated list of words. The words can contain any characters. |
-| custom_words_chance  | Determines how often the custom word pool gets accessed.                    | An integral number between `1` and `100`.                              |
-| clients_per_ip_limit | Decides how many players can have the same IP in one lobby.                 | An integral number between `1` and `24`.                               |
-| enable_votekick      | Decides whether players can kick each other by voting.                      | Either `true` or `false`.                                              |
-| public               | Decides whether this lobby is published on the lobby list.                  | A boolean.                                                             |
-| username             | Determines the creators username. If the name is too long, it gets trimmed. | A string of a length from `1` to `30`.                                 |
+| Query Parameter      | Description                                                                 | Type                                                                      |
+| -------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| language             | Selects the word set used in the lobby.                                     | Either `dutch`, `english`, `english_gb`, `french`, `german` or `italian`. |
+| drawing_time         | Determines the amount of seconds that a player has time to choose a word.   | An integral number between `60` and `300`                                 |
+| rounds               | Amount of rounds that the game takes to complete.                           | An integral number between `1` and `20`.                                  |
+| max_players          | Determines the maximum amount of people that can join                       | An integral number between `2` and `24`.                                  |
+| custom_words         | Custom words to use instead of or on top of the word set.                   | A comma separated list of words. The words can contain any characters.    |
+| custom_words_chance  | Determines how often the custom word pool gets accessed.                    | An integral number between `1` and `100`.                                 |
+| clients_per_ip_limit | Decides how many players can have the same IP in one lobby.                 | An integral number between `1` and `24`.                                  |
+| enable_votekick      | Decides whether players can kick each other by voting.                      | Either `true` or `false`.                                                 |
+| public               | Decides whether this lobby is published on the lobby list.                  | A boolean.                                                                |
+| username             | Determines the creators username. If the name is too long, it gets trimmed. | A string of a length from `1` to `30`.                                    |
 
 **Answer**
 
