@@ -419,7 +419,7 @@ socket.send(JSON.stringify({
 
 #### keep-alive
 
-This event is being to keep the connection between client and server alive. Some WebSocket configurations would close connection over a fixed time peridod, because no data was being sent.
+This event is being used to keep the connection between client and server alive. Some WebSocket configurations would close connections over a fixed period of time, if no data was being sent.
 
 ## Example
 
