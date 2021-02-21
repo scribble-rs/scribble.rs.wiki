@@ -16,28 +16,29 @@ The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`
 
 ### LobbyData object
 
-| Name | Value |
-| - | - |
-| lobbyId | ID of the newly created Lobby. |
-| minDrawingTime | Lower bound for the drawing time setting. |
-| maxDrawingTime | Upper bound for the drawing time setting. |
-| minRounds | Lower bound for the rounds setting. |
-| maxRounds | Upper bound for the rounds setting. |
-| minMaxPlayers | Lower bound for the maxPlayers setting. |
-| maxMaxPlayers | Upper bound for the maxPlayers setting. |
-| minClientsPerIpLimit | Lower bound for clientsPerIpLimit setting. |
-| maxClientsPerIpLimit | Upper bound for clientsPerIpLimit setting. |
-| maxPlayers | Maximum amount of players allowed to join. |
-| public | Whether the lobby can be found and join via the public lobby list. |
-| enableVotekick | Whether people are allows to kick eachother via majority votes. |
-| customWordsChance | Chance in percent of how likely a proposed word is a custom word. |
-| clientsPerIpLimit | Defines how many players in the lobby are allowed to join from the same IP / Network. |
-| drawingBoardBaseWidth | The unscaled width of canvas in order to scale drawing instructions. |
-| drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions. |
-| minBrushSize | Minimum brush size in pixels. |
-| maxBrushSize | Maximum brush size in pixels. |
-| suggestedBrushSizes | An array with different brushsizes suggested for the client. The array is ordered from low to high and doesn't have to be obeyed. |
-| canvasColor | The initial / empty color of the canvas. In browser white is usually the default, this might differ in other frameworks. The value is an array containing R, G and B. |
+| Name                   | Value                                                                                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| rootPath               | Root path is between domain and scribble.rs path.                                                                                                                     |
+| lobbyId                | ID of the newly created Lobby.                                                                                                                                        |
+| minDrawingTime         | Lower bound for the drawing time setting.                                                                                                                             |
+| maxDrawingTime         | Upper bound for the drawing time setting.                                                                                                                             |
+| minRounds              | Lower bound for the rounds setting.                                                                                                                                   |
+| maxRounds              | Upper bound for the rounds setting.                                                                                                                                   |
+| minMaxPlayers          | Lower bound for the maxPlayers setting.                                                                                                                               |
+| maxMaxPlayers          | Upper bound for the maxPlayers setting.                                                                                                                               |
+| minClientsPerIpLimit   | Lower bound for clientsPerIpLimit setting.                                                                                                                            |
+| maxClientsPerIpLimit   | Upper bound for clientsPerIpLimit setting.                                                                                                                            |
+| maxPlayers             | Maximum amount of players allowed to join.                                                                                                                            |
+| public                 | Whether the lobby can be found and join via the public lobby list.                                                                                                    |
+| enableVotekick         | Whether people are allows to kick eachother via majority votes.                                                                                                       |
+| customWordsChance      | Chance in percent of how likely a proposed word is a custom word.                                                                                                     |
+| clientsPerIpLimit      | Defines how many players in the lobby are allowed to join from the same IP / Network.                                                                                 |
+| drawingBoardBaseWidth  | The unscaled width of canvas in order to scale drawing instructions.                                                                                                  |
+| drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions.                                                                                                 |
+| minBrushSize           | Minimum brush size in pixels.                                                                                                                                         |
+| maxBrushSize           | Maximum brush size in pixels.                                                                                                                                         |
+| suggestedBrushSizes    | An array with different brushsizes suggested for the client. The array is ordered from low to high and doesn't have to be obeyed.                                     |
+| canvasColor            | The initial / empty color of the canvas. In browser white is usually the default, this might differ in other frameworks. The value is an array containing R, G and B. |
 
 ### /v1/lobby
 
@@ -47,18 +48,18 @@ Creates a new lobby.
 
 **Parameters**
 
-| Query Parameter | Description | Type |
-| - | - | - |
-| username | Determines the creators username. If the name is too long, it gets trimmed. | A string of a length from `1` to `30`. |
-| language | Selects the word set used in the lobby. | One of `english`, `italian` or `german`, `french`, `dutch`. |
-| max_players | Determines the maximum amount of people that can join | An integral number between `2` and `24`. |
-| drawing_time | Determines the amount of seconds that a player has time to choose a word. | An integral number between `60` and `300` |
-| rounds | Amount of rounds that the game takes to complete. | An integral number between `1` and `20`. |
-| custom_words | Custom words to use instead of or on top of the word set. | A comma separated list of words. The words can contain any characters. |
-| custom_words_chance | Determines how often the custom word pool gets accessed. | An integral number between `1` and `100`. |
-| enable_votekick | Decides whether players can kick each other by voting. | Either `true` or `false`. |
-| clients_per_ip_limit | Decides how many players can have the same IP in one lobby. | An integral number between `1` and `24`. |
-| public | Decides whether this lobby is published on the lobby list. | A boolean. |
+| Query Parameter      | Description                                                                 | Type                                                                   |
+| -------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| language             | Selects the word set used in the lobby.                                     | One of `english`, `italian` or `german`, `french`, `dutch`.            |
+| drawing_time         | Determines the amount of seconds that a player has time to choose a word.   | An integral number between `60` and `300`                              |
+| rounds               | Amount of rounds that the game takes to complete.                           | An integral number between `1` and `20`.                               |
+| max_players          | Determines the maximum amount of people that can join                       | An integral number between `2` and `24`.                               |
+| custom_words         | Custom words to use instead of or on top of the word set.                   | A comma separated list of words. The words can contain any characters. |
+| custom_words_chance  | Determines how often the custom word pool gets accessed.                    | An integral number between `1` and `100`.                              |
+| clients_per_ip_limit | Decides how many players can have the same IP in one lobby.                 | An integral number between `1` and `24`.                               |
+| enable_votekick      | Decides whether players can kick each other by voting.                      | Either `true` or `false`.                                              |
+| public               | Decides whether this lobby is published on the lobby list.                  | A boolean.                                                             |
+| username             | Determines the creators username. If the name is too long, it gets trimmed. | A string of a length from `1` to `30`.                                 |
 
 **Answer**
 
@@ -74,18 +75,18 @@ Returns an array of `LobbyEntry` objects.
 
 ##### LobbyEntry
 
-| Name | Description | Type |
-| - | - | - |
-| id | Lobby ID | string (UUID v4)
-| playerCount | Currently occupied player slots. | An integral number. |
-| maxPlayers | Maximum count of allowed players | An integral number. |
-| round | Current round progression | An integral number. |
-| maxRounds | How many rounds til the game is over.  | An integral number. |
-| drawingTime | Time that each player has in order to chose a word and draw it. | An integral number. |
-| customWords | Whether custom words were entered or not. | A boolean. |
-| votekick | Whether votekicking players via majority vote is allowed | A boolean. |
+| Name            | Description                                                      | Type                |
+| --------------- | ---------------------------------------------------------------- | ------------------- |
+| lobbyId         | Lobby ID                                                         | string (UUID v4)    |
+| playerCount     | Currently occupied player slots.                                 | An integral number. |
+| maxPlayers      | Maximum count of allowed players                                 | An integral number. |
+| round           | Current round progression                                        | An integral number. |
+| maxRounds       | How many rounds til the game is over.                            | An integral number. |
+| drawingTime     | Time that each player has in order to chose a word and draw it.  | An integral number. |
+| customWords     | Whether custom words were entered or not.                        | A boolean.          |
+| votekick        | Whether votekicking players via majority vote is allowed         | A boolean.          |
 | maxClientsPerIp | How many players are allowed to join from the same IP / network. | An integral number. |
-| wordpack | Which word (language) pack has been used | string |
+| wordpack        | Which word (language) pack has been used                         | string              |
 
 #### /v1/lobby - PATCH request
 
@@ -93,13 +94,17 @@ Allows editing specific lobby settings after lobby creation.
 
 **Parameters**
 
-| Query Parameter | Description | Type |
-| - | - | - |
-| max_players | Determines the maximum amount of people that can join | An integral number between `2` and `24`. |
-| custom_words_chance | Determines how often the custom word pool gets accessed. | An integral number between `1` and `100`. |
-| enable_votekick | Decides whether players can kick each other by voting. | Either `true` or `false`. |
-| clients_per_ip_limit | Decides how many players can have the same IP in one lobby. | An integral number between `1` and `24`. |
-| public | Decides whether this lobby is published on the lobby list. | A boolean. |
+| Query Parameter      | Description                                                               | Type                                                                      |
+| -------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| custom_words         | Custom words to use instead of or on top of the word set.                 | A comma separated list of words. The words can contain any characters.    |
+| language             | Selects the word set used in the lobby.                                   | Either `dutch`, `english`, `english_gb`, `french`, `german` or `italian`. |
+| rounds               | Amount of rounds that the game takes to complete.                         | An integral number between `1` and `20`.                                  |
+| drawing_time         | Determines the amount of seconds that a player has time to choose a word. | An integral number between `60` and `300`                                 |
+| max_players          | Determines the maximum amount of people that can join                     | An integral number between `2` and `24`.                                  |
+| custom_words_chance  | Determines how often the custom word pool gets accessed.                  | An integral number between `1` and `100`.                                 |
+| clients_per_ip_limit | Decides how many players can have the same IP in one lobby.               | An integral number between `1` and `24`.                                  |
+| enable_votekick      | Decides whether players can kick each other by voting.                    | Either `true` or `false`.                                                 |
+| public               | Decides whether this lobby is published on the lobby list.                | A boolean.                                                                |
 
 **Answer**
 
@@ -116,9 +121,9 @@ The `lobby_id` parameter must be set in the URI with a valid UUID returned by th
 
 **Query Parameters**
 
-| Name | Description | Type |
-| - | - | - |
-| lobby_id | Determines which lobby to join. | A valid UUID returned by the API previously. |
+| Name     | Description                                            | Type                                         |
+| -------- | ------------------------------------------------------ | -------------------------------------------- |
+| lobby_id | Determines which lobby to join.                        | A valid UUID returned by the API previously. |
 | username | Determines the username if no usersession was supplied | A string with a length between `1` and `30`. |
 
 **Answer**
@@ -139,8 +144,8 @@ This endpoint requires a valid user session in the `usersession` field of the he
 
 All parameters must be set in the URI.
 
-| Name | Description | Type |
-| - | - | - |
+| Name     | Description                                              | Type                                     |
+| -------- | -------------------------------------------------------- | ---------------------------------------- |
 | lobby_id | ID of the lobby to establish a websocket connection for. | A valid UUID previously sent by the API. |
 
 ## WS API
@@ -153,47 +158,47 @@ The websocket API is required for all major game functionality such as receiving
 
 Each wordhint represents a letter of the currently chosen word. A word hint object looks like this:
 
-| Name | Description |
-| - | - |
-| character | The character hinted or `0` if this character has not been revealed |
-| underline | An indication whether this character should be displayed as underlined. Indicating that it is relevant for the word. Characters such as `-`, `_` or ` ` should always be displayed.`. |
+| Name      | Description                                                                                                                                                                         |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| character | The character hinted or `0` if this character has not been revealed                                                                                                                 |
+| underline | An indication whether this character should be displayed as underlined. Indicating that it is relevant for the word. Characters such as `-`, `_` or ` ` should always be displayed. |
 
 #### Player
 
 A player contains the following fields:
 
-| Name | Description |
-| - | - |
-| id | The internal ID of this player. |
-| name | The display name of this player. |
-| score | The current score for this game. |
-| connected | Whether the player is currently connected or disconnected. |
+| Name      | Description                                                            |
+| --------- | ---------------------------------------------------------------------- |
+| id        | The internal ID of this player.                                        |
+| name      | The display name of this player.                                       |
+| score     | The current score for this game.                                       |
+| connected | Whether the player is currently connected or disconnected.             |
 | lastScore | The score received last turn. An integral number between `0` and `0+`. |
-| rank | How the player currently ranks in comparison to other players score. |
-| state | One of the following: `guessing`, `drawing` or `standby`. |
+| rank      | How the player currently ranks in comparison to other players score.   |
+| state     | Either `guessing`, `drawing` or `standby`.                             |
 
 #### Fill
 
 This represents the usage of the fill bucket on the canvas.
 
-| Name | Description |
-| - | - |
-| x | The unscaled X coordinate on the canvas. |
-| y | The unscaled Y coordinate on the canvas. |
+| Name  | Description                                                    |
+| ----- | -------------------------------------------------------------- |
+| x     | The unscaled X coordinate on the canvas.                       |
+| y     | The unscaled Y coordinate on the canvas.                       |
 | color | The color which to fill with. This is in the format `#rrggbb`. |
 
 #### Line
 
 This represents a line drawn by a player.
 
-| Name | Description |
-| - | - |
-| fromX | The unscaled X coordinate on the canvas where the line starts. |
-| fromY | The unscaled Y coordinate on the canvas where the line starts. |
-| toX | The unscaled X coordinate on the canvas where the line ends. |
-| toY | The unscaled Y coordinate on the canvas where the line ends |
-| color | The color which to draw the line with. This is in the format `#rrggbb`. |
-| lineWidth | The thickness of the line. |
+| Name      | Description                                                             |
+| --------- | ----------------------------------------------------------------------- |
+| fromX     | The unscaled X coordinate on the canvas where the line starts.          |
+| fromY     | The unscaled Y coordinate on the canvas where the line starts.          |
+| toX       | The unscaled X coordinate on the canvas where the line ends.            |
+| toY       | The unscaled Y coordinate on the canvas where the line ends             |
+| color     | The color which to draw the line with. This is in the format `#rrggbb`. |
+| lineWidth | The thickness of the line.                                              |
 
 ### Receivable events
 
@@ -204,19 +209,20 @@ All events generally contain two fields on the root level. The `type`, determini
 The ready event contains all data needed in order to correctly portray the lobby state.
 This event is sent on connect, reconnect and the end of a game, e.g. when all rounds have been played out.
 
-| Name | Description |
-| - | - |
-| playerId | Your own player ID. |
-| allowDrawing | A boolean indicating whether you are currently drawing. |
-| votekickEnabled | Decides whether players can vote to kick others. |
-| ownerId | ID of the player that owns the lobby (mostly the creator). |
-| round | The current round (progression) of the lobby. |
-| maxRounds | The round after which the game ends. |
-| roundEndTime | Amount of milliseconds before the current round runs out. |
-| wordHints | An array of  [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected. |
-| players | A list of all [players](#Player) in this lobby. |
-| currentDrawing | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
-| gameState | One of: unstarted,gameOver or ongoing |
+| Name            | Description                                                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| playerId        | Your own player ID.                                                                                                                                                                               |
+| playerName      | Your own player name.                                                                                                                                                                             |
+| allowDrawing    | A boolean indicating whether you are currently drawing.                                                                                                                                           |
+| votekickEnabled | Decides whether players can vote to kick others.                                                                                                                                                  |
+| gameState       | One of: unstarted,gameOver or ongoing                                                                                                                                                             |
+| ownerId         | ID of the player that owns the lobby (mostly the creator).                                                                                                                                        |
+| round           | The current round (progression) of the lobby.                                                                                                                                                     |
+| maxRounds       | The round after which the game ends.                                                                                                                                                              |
+| roundEndTime    | Amount of milliseconds before the current round runs out.                                                                                                                                         |
+| wordHints       | An array of [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected.                                             |
+| players         | A list of all [players](#Player) in this lobby.                                                                                                                                                   |
+| currentDrawing  | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
 
 #### next-turn
 
@@ -225,14 +231,21 @@ This event is basically a smaller version of the [`ready`](#ready) event and onl
 In additional to the fields borrowed from the [`ready`](#ready) event, there's the `previousWord` field.
 If a next-turn event signals the start of the first turn, this field is set to `null`, otherwise it is set to either the previous word, or an empty string if no word was chosen.
 
+| Name            | Description                                                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| round           | The current round (progression) of the lobby.                                                                                                                                                     |
+| players         | A list of all [players](#Player) in this lobby.                                                                                                                                                   |
+| roundEndTime    | Amount of milliseconds before the current round runs out.                                                                                                                                         |
+| previousWord    | The word from the previous round. This property not specified in the first round.                                                                                                                 |
+
 #### name-change
 
 If a players name changes, a `name-change` event gets broadcasted to all connected players.
 
-| Name | Description |
-| - | - |
-| playerId | Player which had a namechange occur. |
-| playerName | The players new name |
+| Name       | Description                          |
+| ---------- | ------------------------------------ |
+| playerId   | Player which had a namechange occur. |
+| playerName | The players new name                 |
 
 #### update-players
 
@@ -244,11 +257,23 @@ This event is a personalized event and contains the word hints that you are allo
 
 #### message
 
-This represents a message by a player that is not drawing and hasn't finished guessing. It contains the fields `author` and `content`, which are both strings.
+This represents a message by a player that is not drawing and hasn't finished guessing. It contains the fields `author`, `authorId` and `content`, which are both strings.
+
+| Name     | Description                 |
+| -------- | --------------------------- |
+| author   | Player name of the author.  |
+| authorId | Player ID of the author.    |
+| content  | The content of the message. |
 
 #### non-guessing-player-message
 
 This represents a message sent by a player that has either already guessed the word, or is the one who's been drawing it. Just like [`message`](#message), it contains an `author` field and a `content` field.
+
+| Name     | Description                 |
+| -------- | --------------------------- |
+| author   | Player name of the author.  |
+| authorId | Player ID of the author.    |
+| content  | The content of the message. |
 
 #### system-message
 
@@ -273,7 +298,11 @@ This event signals that the player that is currently drawing has cleared the can
 
 #### your-turn
 
-This event signals that it's now your turn to choose and draw a word. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
+This event signals that it's now your turn to choose and draw a word. The `data` field of the event contains all the words you can choose as a string array. As soon as you received this event, you can send a [`choose-word`](#Choose word) event, after which you can start sending [`line`](#line) and [`fill`](#fill) events.
+
+#### close-guess
+
+Sent if any player almost guesses the word correctly. The event data is the received message content.
 
 #### correct-guess
 
@@ -283,11 +312,11 @@ Sent if any player guesses the word correctly. The event data is simply the play
 
 This event is used to signal that one or more player wishes to kick another player from the lobby.
 
-| Name | Description |
-| - | - |
-| playerId | Player to potentially kick. |
-| playerName | The players name (convenience field) |
-| voteCount | How many players currently wish to kick the player. |
+| Name              | Description                                              |
+| ----------------- | -------------------------------------------------------- |
+| playerId          | Player to potentially kick.                              |
+| playerName        | The players name (convenience field)                     |
+| voteCount         | How many players currently wish to kick the player.      |
 | requiredVoteCount | How many votes are overall necessary to kick the player. |
 
 #### owner-change
@@ -295,20 +324,41 @@ This event is used to signal that one or more player wishes to kick another play
 This event occurs when the lobby owner (,initially the creator, ) changes.
 The owner has rights to change settings during the match.
 
+| Name       | Description                                      |
+| ---------- | ------------------------------------------------ |
+| playerId   | Player ID of the new lobby owner.                |
+| playerName | Player name of the new owner (convenience field) |
+
 #### drawer-kicked
 
 This event signals that the drawer has been kicked, which implies that all points gained this round have been redacted.
 There is no data in this event.
 
+#### lobby-settings-changed
+
+This event signals that the lobby settings have been changed.
+
+| Name              | Description                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| maxPlayers        | Maximum amount of players allowed to join.                                            |
+| public            | Whether the lobby can be found and join via the public lobby list.                    |
+| enableVotekick    | Whether people are allows to kick eachother via majority votes.                       |
+| customWordsChance | Chance in percent of how likely a proposed word is a custom word.                     |
+| clientsPerIpLimit | Defines how many players in the lobby are allowed to join from the same IP / Network. |
+
 ### Sendable events
 
 #### start
 
-The `start` event contains no `data`-field and can only be sent by the lobby owner. Whether you are the owner or not can be found out by comparing your own ID to the owners ID. You receive both in the [`ready`](#Ready) object.
+The `start` event contains no `data` field and can only be sent by the lobby owner. Whether you are the owner or not can be found out by comparing your own ID to the owners ID. You receive both in the [`ready`](#Ready) object.
 
 #### clear-drawing-board, line, fill
 
 The sendable drawing events are the same as the as the ones you receive. Meaning [clear-drawing-board](#clear-drawing-board), [line](#line) and [fill](#fill).
+
+#### message
+
+This event can be used to either guess the current drawing or to send a chat message. The `data` field expects the guess or chat message as a string.
 
 #### choose-word
 
@@ -351,12 +401,12 @@ socket.send(JSON.stringify({
 #### request-drawing
 
 This event can be sent if for some reason the drawing data on the client has been lost.
-The `data` field can be left empty. The drawing will be sent in form of the [`drawing`](#drawing) event.
+There should be no `data` field set. The drawing will be sent in form of the [`drawing`](#drawing) event.
 
 #### kick-vote
 
 This allows you to cast your vote in favour of kicking a fellow player.
-The `data` field has to be filled with the targets `playerId`.
+The `data` field has to be filled with the target's player ID in `playerId`.
 
 **Example**
 
@@ -366,6 +416,10 @@ socket.send(JSON.stringify({
   data: "713efb69-95f2-4532-a093-ee37f100d0bf"
 }));
 ```
+
+#### keep-alive
+
+This event is being to keep the connection between client and server alive. Some WebSocket configurations would close connection over a fixed time peridod, because no data was being sent.
 
 ## Example
 
