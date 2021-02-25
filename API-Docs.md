@@ -31,6 +31,7 @@ The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`
 | minClientsPerIpLimit   | Lower bound for clientsPerIpLimit setting.                                                                                                                            |
 | maxClientsPerIpLimit   | Upper bound for clientsPerIpLimit setting.                                                                                                                            |
 | maxPlayers             | Maximum amount of players allowed to join.                                                                                                                            |
+| rounds                 | How many rounds will be played in this lobby til the gameOver state is reached.                                                                                       |
 | public                 | Whether the lobby can be found and join via the public lobby list.                                                                                                    |
 | enableVotekick         | Whether people are allows to kick eachother via majority votes.                                                                                                       |
 | customWordsChance      | Chance in percent of how likely a proposed word is a custom word.                                                                                                     |
@@ -83,7 +84,7 @@ Returns an array of `LobbyEntry` objects.
 | playerCount     | Currently occupied player slots.                                 | An integral number. |
 | maxPlayers      | Maximum count of allowed players                                 | An integral number. |
 | round           | Current round progression                                        | An integral number. |
-| maxRounds       | How many rounds til the game is over.                            | An integral number. |
+| rounds          | How many rounds til the game is over.                            | An integral number. |
 | drawingTime     | Time that each player has in order to chose a word and draw it.  | An integral number. |
 | customWords     | Whether custom words were entered or not.                        | A boolean.          |
 | votekick        | Whether votekicking players via majority vote is allowed         | A boolean.          |
@@ -220,7 +221,7 @@ This event is sent on connect, reconnect and the end of a game, e.g. when all ro
 | gameState       | One of: unstarted,gameOver or ongoing                                                                                                                                                             |
 | ownerId         | ID of the player that owns the lobby (mostly the creator).                                                                                                                                        |
 | round           | The current round (progression) of the lobby.                                                                                                                                                     |
-| maxRounds       | The round after which the game ends.                                                                                                                                                              |
+| rounds          | The round after which the game ends.                                                                                                                                                              |
 | roundEndTime    | Amount of milliseconds before the current round runs out.                                                                                                                                         |
 | wordHints       | An array of [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected.                                             |
 | players         | A list of all [players](#Player) in this lobby.                                                                                                                                                   |
