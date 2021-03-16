@@ -12,6 +12,8 @@ All paths in the internal API start with `ssr` and resemble method names seen in
 
 **NOTE: All APIs are unstable and could change any time. This will change with the release of v1.0.0 of scribble.rs**
 
+**NOTE: None of the APIs escape user input. Meaning HTML might be sent over the net. This is intentional in order to avoid unnecessary escaping and unescaping.**
+
 ## HTTP API
 
 The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`.
@@ -383,7 +385,6 @@ socket.send(JSON.stringify({
 This event allows you to change your own display name. In the web client, this name will be persisted in your browser in form of a cookie, so that upon the next connection, the server automatically reuses your previous name. The `data` field has to be your desired name.
 Depending on your input, the server might manipulate your name. Names longer than `30` characters are truncated.
 By passing an empty string in the `data` field, you can reset your name to a random pet name.
-Valid control character sequences, such as `<b>` are escaped and might therefore internally increase the length of your name.
 
 **Example**
 
