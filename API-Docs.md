@@ -22,7 +22,6 @@ The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`
 
 | Name                   | Value                                                                                                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| rootPath               | Root path is between domain and scribble.rs path.                                                                                                                     |
 | lobbyId                | ID of the newly created Lobby.                                                                                                                                        |
 | minDrawingTime         | Lower bound for the drawing time setting.                                                                                                                             |
 | maxDrawingTime         | Upper bound for the drawing time setting.                                                                                                                             |
