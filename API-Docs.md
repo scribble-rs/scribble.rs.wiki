@@ -181,6 +181,16 @@ A player contains the following fields:
 | rank      | How the player currently ranks in comparison to other players score.   |
 | state     | Either `guessing`, `drawing` or `standby`.                             |
 
+#### Color
+
+This represents an RGB color.
+
+| Name  | Description                         |
+| ----- | ------------------------------------|
+| r     | uint8 representing the red value.   |
+| g     | uint8 representing the green value. |
+| b     | uint8 representing the blue value.  |
+
 #### Fill
 
 This represents the usage of the fill bucket on the canvas.
@@ -189,7 +199,7 @@ This represents the usage of the fill bucket on the canvas.
 | ----- | -------------------------------------------------------------- |
 | x     | The unscaled X coordinate on the canvas.                       |
 | y     | The unscaled Y coordinate on the canvas.                       |
-| color | The color which to fill with. This is in the format `#rrggbb`. |
+| color | A [color](#Color) object.                                      |
 
 #### Line
 
@@ -201,7 +211,7 @@ This represents a line drawn by a player.
 | fromY     | The unscaled Y coordinate on the canvas where the line starts.          |
 | toX       | The unscaled X coordinate on the canvas where the line ends.            |
 | toY       | The unscaled Y coordinate on the canvas where the line ends             |
-| color     | The color which to draw the line with. This is in the format `#rrggbb`. |
+| color     | A [color](#Color) object.                                               |
 | lineWidth | The thickness of the line.                                              |
 
 ### Receivable events
