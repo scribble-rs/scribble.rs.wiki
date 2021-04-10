@@ -1,3 +1,5 @@
+
+***
 The scribble.rs API consists of an HTTP interface and a WebSocket interface.
 The HTTP interface has two usecases. One being the server side rendered parts of the official web client and the other the REST-API usable by external applications.
 
@@ -42,7 +44,7 @@ The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`
 | minBrushSize           | Minimum brush size in pixels.                                                                                                                                         |
 | maxBrushSize           | Maximum brush size in pixels.                                                                                                                                         |
 | suggestedBrushSizes    | An array with different brushsizes suggested for the client. The array is ordered from low to high and doesn't have to be obeyed.                                     |
-| canvasColor            | The initial / empty color of the canvas. In browser white is usually the default, this might differ in other frameworks. The value is an array containing R, G and B. |
+| canvasColor            | The initial / empty color of the canvas. In browser white is usually the default, this might differ in other frameworks. The value is a [color](#Color) object. |
 
 ### /v1/lobby
 
