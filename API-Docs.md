@@ -247,12 +247,16 @@ This event is basically a smaller version of the [`ready`](#ready) event and onl
 In additional to the fields borrowed from the [`ready`](#ready) event, there's the `previousWord` field.
 If a next-turn event signals the start of the first turn, this field is set to `null`, otherwise it is set to either the previous word, or an empty string if no word was chosen.
 
-| Name            | Description                                                                                                                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| round           | The current round (progression) of the lobby.                                                                                                                                                     |
-| players         | A list of all [players](#Player) in this lobby.                                                                                                                                                   |
-| roundEndTime    | Amount of milliseconds before the current round runs out.                                                                                                                                         |
-| previousWord    | The word from the previous round. This property not specified in the first round.                                                                                                                 |
+| Name            | Description
+| --------------- | --------------------------------------------------------- |
+| round           | The current round (progression) of the lobby.             |
+| players         | A list of all [players](#Player) in this lobby.           |
+| roundEndTime    | Amount of milliseconds before the current round runs out. |                                                                                                                                         
+| previousWord    | The word from the previous round.                         |
+
+The `previousWord` is always empty on the first turn.
+It can normally be used to display the user which word they couldn't guess previous turn.
+The field should generally be ignored on first turn.
 
 #### game-over
 
