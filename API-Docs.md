@@ -254,6 +254,13 @@ If a next-turn event signals the start of the first turn, this field is set to `
 | roundEndTime    | Amount of milliseconds before the current round runs out.                                                                                                                                         |
 | previousWord    | The word from the previous round. This property not specified in the first round.                                                                                                                 |
 
+#### game-over
+
+The `game-over` event signals that all rounds have been played out.
+The event contains all data usually contained in the [ready](#ready) event, but the `currentDrawing` data is stripped.
+It's up to the client implementation whether the canvas is cleared or left with the drawing of the previous turn.
+On top of that, this event contains an additional field called `previousWord`. This field is either empty, in which case no word was chopsen last turn or contains the word from last turn.
+
 #### name-change
 
 If a players name changes, a `name-change` event gets broadcasted to all connected players.
