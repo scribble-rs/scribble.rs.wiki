@@ -236,6 +236,7 @@ This event is sent on connect, reconnect and the end of a game, e.g. when all ro
 | round           | The current round (progression) of the lobby.                                                                                                                                                     |
 | rounds          | The round after which the game ends.                                                                                                                                                              |
 | roundEndTime    | Amount of milliseconds before the current round runs out.                                                                                                                                         |
+| drawingTimeSetting | The initial amount of seconds available for drawing each turn. |
 | wordHints       | An array of [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected.                                             |
 | players         | A list of all [players](#Player) in this lobby.                                                                                                                                                   |
 | currentDrawing  | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
