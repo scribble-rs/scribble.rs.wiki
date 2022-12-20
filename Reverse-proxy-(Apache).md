@@ -1,4 +1,4 @@
-If you want to run Scribbe.rs over Apache you have to setup a reverse proxy that supports websockets. 
+If you want to run Scribble.rs over Apache you have to setup a reverse proxy that supports websockets. 
 Make sure you have the following modules enabled:
 * rewrite
 * proxy
