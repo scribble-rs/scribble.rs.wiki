@@ -22,28 +22,28 @@ The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`
 
 ### LobbyData object
 
-| Name                   | Value                                                                                                                                                                 |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| lobbyId                | ID of the newly created Lobby.                                                                                                                                        |
-| minDrawingTime         | Lower bound for the drawing time setting.                                                                                                                             |
-| maxDrawingTime         | Upper bound for the drawing time setting.                                                                                                                             |
-| minRounds              | Lower bound for the rounds setting.                                                                                                                                   |
-| maxRounds              | Upper bound for the rounds setting.                                                                                                                                   |
-| minMaxPlayers          | Lower bound for the maxPlayers setting.                                                                                                                               |
-| maxMaxPlayers          | Upper bound for the maxPlayers setting.                                                                                                                               |
-| minClientsPerIpLimit   | Lower bound for clientsPerIpLimit setting.                                                                                                                            |
-| maxClientsPerIpLimit   | Upper bound for clientsPerIpLimit setting.                                                                                                                            |
-| maxPlayers             | Maximum amount of players allowed to join.                                                                                                                            |
-| rounds                 | How many rounds will be played in this lobby til the gameOver state is reached.                                                                                       |
-| public                 | Whether the lobby can be found and join via the public lobby list.                                                                                                    |
-| enableVotekick         | Whether people are allows to kick eachother via majority votes.                                                                                                       |
-| customWordsChance      | Chance in percent of how likely a proposed word is a custom word.                                                                                                     |
-| clientsPerIpLimit      | Defines how many players in the lobby are allowed to join from the same IP / Network.                                                                                 |
-| drawingBoardBaseWidth  | The unscaled width of canvas in order to scale drawing instructions.                                                                                                  |
-| drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions.                                                                                                 |
-| minBrushSize           | Minimum brush size in pixels.                                                                                                                                         |
-| maxBrushSize           | Maximum brush size in pixels.                                                                                                                                         |
-| suggestedBrushSizes    | An array with different brushsizes suggested for the client. The array is ordered from low to high and doesn't have to be obeyed.                                     |
+| Name                   | Value                                                                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| lobbyId                | ID of the newly created Lobby.                                                                                                                                  |
+| minDrawingTime         | Lower bound for the drawing time setting.                                                                                                                       |
+| maxDrawingTime         | Upper bound for the drawing time setting.                                                                                                                       |
+| minRounds              | Lower bound for the rounds setting.                                                                                                                             |
+| maxRounds              | Upper bound for the rounds setting.                                                                                                                             |
+| minMaxPlayers          | Lower bound for the maxPlayers setting.                                                                                                                         |
+| maxMaxPlayers          | Upper bound for the maxPlayers setting.                                                                                                                         |
+| minClientsPerIpLimit   | Lower bound for clientsPerIpLimit setting.                                                                                                                      |
+| maxClientsPerIpLimit   | Upper bound for clientsPerIpLimit setting.                                                                                                                      |
+| maxPlayers             | Maximum amount of players allowed to join.                                                                                                                      |
+| rounds                 | How many rounds will be played in this lobby til the gameOver state is reached.                                                                                 |
+| public                 | Whether the lobby can be found and join via the public lobby list.                                                                                              |
+| enableVotekick         | Whether people are allows to kick eachother via majority votes.                                                                                                 |
+| customWordsChance      | Chance in percent of how likely a proposed word is a custom word.                                                                                               |
+| clientsPerIpLimit      | Defines how many players in the lobby are allowed to join from the same IP / Network.                                                                           |
+| drawingBoardBaseWidth  | The unscaled width of canvas in order to scale drawing instructions.                                                                                            |
+| drawingBoardBaseHeight | The unscaled height of canvas in order to scale drawing instructions.                                                                                           |
+| minBrushSize           | Minimum brush size in pixels.                                                                                                                                   |
+| maxBrushSize           | Maximum brush size in pixels.                                                                                                                                   |
+| suggestedBrushSizes    | An array with different brushsizes suggested for the client. The array is ordered from low to high and doesn't have to be obeyed.                               |
 | canvasColor            | The initial / empty color of the canvas. In browser white is usually the default, this might differ in other frameworks. The value is a [color](#Color) object. |
 
 ### /v1/lobby
@@ -94,7 +94,7 @@ Returns an array of `LobbyEntry` objects.
 | maxClientsPerIp | How many players are allowed to join from the same IP / network. | An integral number. |
 | wordpack        | Which word (language) pack has been used                         | string              |
 
-#### /v1/lobby - PATCH request
+#### /v1/lobby/{lobby_id} - PATCH request
 
 Allows editing specific lobby settings after lobby creation.
 
@@ -118,18 +118,17 @@ If any errors occur, the body contains an error of error messages.
 
 This endpoint also triggers a `lobby-settings-changed` WS-Event which contains the same fields.
 
-### /v1/lobby/player
+### /v1/lobby/{lobby_id}/player
 
 **Header**
 
 Entering a lobby as an existing player (rejoining) requires the header value `usersession` to be set to your previous user session value.
-The `lobby_id` parameter must be set in the URI with a valid UUID returned by the API previously.
+The `lobby_id` path fragment must be set in the URI with a valid UUID returned by the API previously.
 
 **Query Parameters**
 
 | Name     | Description                                            | Type                                         |
 | -------- | ------------------------------------------------------ | -------------------------------------------- |
-| lobby_id | Determines which lobby to join.                        | A valid UUID returned by the API previously. |
 | username | Determines the username if no usersession was supplied | A string with a length between `1` and `30`. |
 
 **Answer**
@@ -138,21 +137,13 @@ As a result you get a [LobbyData object](#lobbydata-object).
 
 On top of that the cookie `usersession` gets set.
 
-### /v1/ws
+### /v1/lobby/{lobby_id}/ws
 
 This endpoint establishes the WebSocket connection necessary for all major game functionality.
 
 **Header**
 
 This endpoint requires a valid user session in the `usersession` field of the header.
-
-**Paramters**
-
-All parameters must be set in the URI.
-
-| Name     | Description                                              | Type                                     |
-| -------- | -------------------------------------------------------- | ---------------------------------------- |
-| lobby_id | ID of the lobby to establish a websocket connection for. | A valid UUID previously sent by the API. |
 
 ## WS API
 
@@ -187,34 +178,34 @@ A player contains the following fields:
 
 This represents an RGB color.
 
-| Name  | Description                         |
-| ----- | ------------------------------------|
-| r     | uint8 representing the red value.   |
-| g     | uint8 representing the green value. |
-| b     | uint8 representing the blue value.  |
+| Name | Description                         |
+| ---- | ----------------------------------- |
+| r    | uint8 representing the red value.   |
+| g    | uint8 representing the green value. |
+| b    | uint8 representing the blue value.  |
 
 #### Fill
 
 This represents the usage of the fill bucket on the canvas.
 
-| Name  | Description                                                    |
-| ----- | -------------------------------------------------------------- |
-| x     | The unscaled X coordinate on the canvas.                       |
-| y     | The unscaled Y coordinate on the canvas.                       |
-| color | A [color](#Color) object.                                      |
+| Name  | Description                              |
+| ----- | ---------------------------------------- |
+| x     | The unscaled X coordinate on the canvas. |
+| y     | The unscaled Y coordinate on the canvas. |
+| color | A [color](#Color) object.                |
 
 #### Line
 
 This represents a line drawn by a player.
 
-| Name      | Description                                                             |
-| --------- | ----------------------------------------------------------------------- |
-| fromX     | The unscaled X coordinate on the canvas where the line starts.          |
-| fromY     | The unscaled Y coordinate on the canvas where the line starts.          |
-| toX       | The unscaled X coordinate on the canvas where the line ends.            |
-| toY       | The unscaled Y coordinate on the canvas where the line ends             |
-| color     | A [color](#Color) object.                                               |
-| lineWidth | The thickness of the line.                                              |
+| Name      | Description                                                    |
+| --------- | -------------------------------------------------------------- |
+| fromX     | The unscaled X coordinate on the canvas where the line starts. |
+| fromY     | The unscaled Y coordinate on the canvas where the line starts. |
+| toX       | The unscaled X coordinate on the canvas where the line ends.   |
+| toY       | The unscaled Y coordinate on the canvas where the line ends    |
+| color     | A [color](#Color) object.                                      |
+| lineWidth | The thickness of the line.                                     |
 
 ### Receivable events
 
@@ -225,21 +216,21 @@ All events generally contain two fields on the root level. The `type`, determini
 The ready event contains all data needed in order to correctly portray the lobby state.
 This event is sent on connect, reconnect and the end of a game, e.g. when all rounds have been played out.
 
-| Name            | Description                                                                                                                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| playerId        | Your own player ID.                                                                                                                                                                               |
-| playerName      | Your own player name.                                                                                                                                                                             |
-| allowDrawing    | A boolean indicating whether you are currently drawing.                                                                                                                                           |
-| votekickEnabled | Decides whether players can vote to kick others.                                                                                                                                                  |
-| gameState       | One of: unstarted,gameOver or ongoing                                                                                                                                                             |
-| ownerId         | ID of the player that owns the lobby (mostly the creator).                                                                                                                                        |
-| round           | The current round (progression) of the lobby.                                                                                                                                                     |
-| rounds          | The round after which the game ends.                                                                                                                                                              |
-| roundEndTime    | Amount of milliseconds before the current round runs out.                                                                                                                                         |
-| drawingTimeSetting | The initial amount of seconds available for drawing each turn. |
-| wordHints       | An array of [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected.                                             |
-| players         | A list of all [players](#Player) in this lobby.                                                                                                                                                   |
-| currentDrawing  | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
+| Name               | Description                                                                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| playerId           | Your own player ID.                                                                                                                                                                               |
+| playerName         | Your own player name.                                                                                                                                                                             |
+| allowDrawing       | A boolean indicating whether you are currently drawing.                                                                                                                                           |
+| votekickEnabled    | Decides whether players can vote to kick others.                                                                                                                                                  |
+| gameState          | One of: unstarted,gameOver or ongoing                                                                                                                                                             |
+| ownerId            | ID of the player that owns the lobby (mostly the creator).                                                                                                                                        |
+| round              | The current round (progression) of the lobby.                                                                                                                                                     |
+| rounds             | The round after which the game ends.                                                                                                                                                              |
+| roundEndTime       | Amount of milliseconds before the current round runs out.                                                                                                                                         |
+| drawingTimeSetting | The initial amount of seconds available for drawing each turn.                                                                                                                                    |
+| wordHints          | An array of [word hints](#Wordhint). If these are not available or empty, it indicates that no word has been chosen. The order needs to be respected.                                             |
+| players            | A list of all [players](#Player) in this lobby.                                                                                                                                                   |
+| currentDrawing     | An array of [fill](#Fill) and [line](#Line) instructions in order to redraw what has been drawn before joining. If this field is not available or empty, ignore it, since nothing has been drawn. |
 
 #### next-turn
 
@@ -248,12 +239,12 @@ This event is basically a smaller version of the [`ready`](#ready) event and onl
 In additional to the fields borrowed from the [`ready`](#ready) event, there's the `previousWord` field.
 If a next-turn event signals the start of the first turn, this field is set to `null`, otherwise it is set to either the previous word, or an empty string if no word was chosen.
 
-| Name            | Description
-| --------------- | --------------------------------------------------------- |
-| round           | The current round (progression) of the lobby.             |
-| players         | A list of all [players](#Player) in this lobby.           |
-| roundEndTime    | Amount of milliseconds before the current round runs out. |                                                                                                                                         
-| previousWord    | The word from the previous round.                         |
+| Name         | Description                                               |
+| ------------ | --------------------------------------------------------- |
+| round        | The current round (progression) of the lobby.             |
+| players      | A list of all [players](#Player) in this lobby.           |
+| roundEndTime | Amount of milliseconds before the current round runs out. |
+| previousWord | The word from the previous round.                         |
 
 The `previousWord` is always empty on the first turn.
 It can normally be used to display the user which word they couldn't guess previous turn.
