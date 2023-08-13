@@ -48,7 +48,7 @@ The HTTP API offers one endpoints that supports `GET`, `PATCH`, `POST` and `PUT`
 
 ### /v1/lobby
 
-#### /v1/lobby - POST/PUT request
+#### /v1/lobby - POST request
 
 Creates a new lobby.
 
