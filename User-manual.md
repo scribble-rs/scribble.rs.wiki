@@ -31,12 +31,3 @@ If you have made a big mistake in your drawing, you can't undo your changes, but
 
 ![trashcan button](images/trashcan-button.png)
 
-### Commands
-
-Currently the following commands are avilable:
-
-| Command | Description | Who can use it |
-| - | - | - |
-| `!setmp` | This will change the maximum allowed amount of players in the lobby. For example: `!setmp 5`. | Only the creator of the lobby. |
-
-**I intend to delete this command a make a UI for it, just like I did for the other commands.**
