@@ -145,6 +145,10 @@ This endpoint establishes the WebSocket connection necessary for all major game 
 
 This endpoint requires a valid user session in the `usersession` field of the header.
 
+### /v1/stats
+
+This endpoint delivers current data about open lobbies and players. This can be used to graph player / lobby data over time.
+
 ## WS API
 
 The websocket API is required for all major game functionality such as receiving relevant events, drawing and guessing.
