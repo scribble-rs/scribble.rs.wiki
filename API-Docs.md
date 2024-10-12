@@ -56,6 +56,7 @@ Creates a new lobby.
 
 | Query Parameter      | Description                                                                 | Type                                                                      |
 | -------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| lobby_id             | Specifies the lobbies ID.                                                   | A valid UUIDv4, such as `8696df3d-5a52-403a-baed-9c4599487961`. |
 | language             | Selects the word set used in the lobby.                                     | Either `dutch`, `english`, `english_gb`, `french`, `german` or `italian`. |
 | drawing_time         | Determines the amount of seconds that a player has time to choose a word.   | An integral number between `60` and `300`                                 |
 | rounds               | Amount of rounds that the game takes to complete.                           | An integral number between `1` and `20`.                                  |
