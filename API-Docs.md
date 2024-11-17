@@ -205,12 +205,12 @@ This represents a line drawn by a player.
 
 | Name      | Description                                                    |
 | --------- | -------------------------------------------------------------- |
-| fromX     | The unscaled X coordinate on the canvas where the line starts. |
-| fromY     | The unscaled Y coordinate on the canvas where the line starts. |
-| toX       | The unscaled X coordinate on the canvas where the line ends.   |
-| toY       | The unscaled Y coordinate on the canvas where the line ends    |
+| x         | The unscaled X coordinate on the canvas where the line starts. |
+| y         | The unscaled Y coordinate on the canvas where the line starts. |
+| x2        | The unscaled X coordinate on the canvas where the line ends.   |
+| y2        | The unscaled Y coordinate on the canvas where the line ends    |
 | color     | A [color](#Color) object.                                      |
-| lineWidth | The thickness of the line.                                     |
+| width     | The thickness of the line.                                     |
 
 ### Receivable events
 
